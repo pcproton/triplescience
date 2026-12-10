@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!-- saved from url=(0109)file:///C:/Users/ahnaf/Documents/Codex/2026-12-10/give-me-list-of-all-the/outputs/triple-science-tracker.html -->
+<html lang="en-GB"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151d">
+<title>Triple Science Revision Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#181f2a;--line:#303b4b;--text:#f4f6fa;--muted:#aeb9ca;--lime:#d4fa81}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#223537 0,transparent 34rem),var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}main{width:min(1080px,100% - 36px);margin:auto;padding:56px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.5rem,7vw,4.9rem);line-height:.99;letter-spacing:-.075em;max-width:750px;margin:10px 0 17px}h2{font-size:1.55rem;letter-spacing:-.03em}h3{font-size:1.1rem}.eyebrow,.meta{font-size:.8rem;color:var(--muted)}.eyebrow{font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--lime)}.muted{color:var(--muted)}.hero,.paper,.jump{border:1px solid var(--line);background:var(--panel);border-radius:18px}.hero{margin:28px 0 26px;padding:24px}.hero-head,.paper-head,.section-head,.bar-label{display:flex;justify-content:space-between;align-items:center;gap:12px}.hero-head strong{font-size:clamp(2.1rem,6vw,3.8rem);line-height:1;color:var(--lime);font-variant-numeric:tabular-nums}.bar-label{margin-top:7px}.meter{height:9px;background:#303a49;border-radius:99px;overflow:hidden;margin-top:9px}.meter span{display:block;height:100%;width:0;background:var(--accent,var(--lime));border-radius:inherit;transition:width .25s ease}.stats{display:flex;flex-wrap:wrap;gap:12px 24px;border-top:1px solid var(--line);margin-top:19px;padding-top:16px}.stats strong{color:var(--lime);margin-right:4px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 30px}.jump{padding:12px 14px;color:inherit;text-decoration:none;border-radius:12px;display:block}.jump:hover{border-color:var(--accent)}.jump b{color:var(--accent)}.papers{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.paper{padding:18px;scroll-margin-top:16px}.paper-head h3{color:var(--accent)}.paper .meter{margin-bottom:12px}.checklist{display:grid;gap:5px}.topic{display:flex;gap:11px;align-items:flex-start;padding:8px;border:1px solid transparent;border-radius:9px;cursor:pointer}.topic:hover{background:#222d3b}.topic:has(input:checked){background:#202d2c;border-color:#3c514b}.topic input{accent-color:var(--accent);width:18px;height:18px;margin:3px 0 0;flex:none;cursor:pointer}.topic span{min-width:0}.topic small{display:block;color:var(--muted);margin-top:2px}.practical{font-weight:750;color:var(--accent);font-size:.76rem;margin-right:5px}.badge{font-size:.78rem;font-weight:750;color:var(--accent)}button{font:inherit;color:inherit;background:#202a37;border:1px solid var(--line);padding:8px 12px;border-radius:9px;cursor:pointer}button[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}footer{margin-top:26px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 30px);padding:10px 18px;background:var(--lime);color:#17210e;border-radius:999px;font-weight:750;box-shadow:0 4px 26px #0008}.empty{padding:9px 8px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:660px){main{padding:32px 0}.papers{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.hero{padding:17px}.section-head{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">AQA GCSE · Higher tier</p>
+    <h1>Triple Science<br>Revision Tracker</h1>
+    <p class="muted">Tick off the extra topics across all six papers as you revise.</p>
+  </header>
+  <section class="hero" aria-labelledby="overall-title">
+    <div class="hero-head"><h2 id="overall-title">Overall progress</h2><strong id="overall-percent">0%</strong></div>
+    <div id="overall-meter" class="meter" role="progressbar" aria-labelledby="overall-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%;"></span></div>
+    <p id="overall-count" class="muted bar-label">0 of 62 topics complete</p>
+    <div class="stats" aria-label="Rewards">
+      <span><strong id="xp">0</strong> XP</span>
+      <span><strong id="level">1</strong> Level</span>
+      <span><strong id="medals">0 / 6</strong> paper medals</span>
+    </div>
+  </section>
+  <h2>Paper progress</h2>
+  <nav id="paper-nav" class="grid" aria-label="Jump to a paper"><a class="jump" href="file:///C:/Users/ahnaf/Documents/Codex/2026-12-10/give-me-list-of-all-the/outputs/triple-science-tracker.html#bio-1" style="--accent: #8ee0a5;"><b>Biology Paper 1</b><div class="meter" aria-hidden="true"><span style="width: 0%;"></span></div><p class="meta">0 / 5 complete · 0%</p></a><a class="jump" href="file:///C:/Users/ahnaf/Documents/Codex/2026-12-10/give-me-list-of-all-the/outputs/triple-science-tracker.html#bio-2" style="--accent: #8ee0a5;"><b>Biology Paper 2</b><div class="meter" aria-hidden="true"><span style="width: 0%;"></span></div><p class="meta">0 / 15 complete · 0%</p></a><a class="jump" href="file:///C:/Users/ahnaf/Documents/Codex/2026-12-10/give-me-list-of-all-the/outputs/triple-science-tracker.html#chem-1" style="--accent: #f6bd83;"><b>Chemistry Paper 1</b><div class="meter" aria-hidden="true"><span style="width: 0%;"></span></div><p class="meta">0 / 9 complete · 0%</p></a><a class="jump" href="file:///C:/Users/ahnaf/Documents/Codex/2026-12-10/give-me-list-of-all-the/outputs/triple-science-tracker.html#chem-2" style="--accent: #f6bd83;"><b>Chemistry Paper 2</b><div class="meter" aria-hidden="true"><span style="width: 0%;"></span></div><p class="meta">0 / 10 complete · 0%</p></a><a class="jump" href="file:///C:/Users/ahnaf/Documents/Codex/2026-12-10/give-me-list-of-all-the/outputs/triple-science-tracker.html#phys-1" style="--accent: #a9c9ff;"><b>Physics Paper 1</b><div class="meter" aria-hidden="true"><span style="width: 0%;"></span></div><p class="meta">0 / 5 complete · 0%</p></a><a class="jump" href="file:///C:/Users/ahnaf/Documents/Codex/2026-12-10/give-me-list-of-all-the/outputs/triple-science-tracker.html#phys-2" style="--accent: #a9c9ff;"><b>Physics Paper 2</b><div class="meter" aria-hidden="true"><span style="width: 0%;"></span></div><p class="meta">0 / 18 complete · 0%</p></a></nav>
+  <div class="section-head"><h2>Revision checklist</h2><button id="filter" type="button" aria-pressed="false">Show unfinished only</button></div>
+  <div id="papers" class="papers" style="margin-top:12px"><section id="bio-1" class="paper" aria-labelledby="bio-1-title" style="--accent: #8ee0a5;"><div class="paper-head"><h3 id="bio-1-title">Biology Paper 1</h3><span class="badge" hidden="">Medal earned ✓</span></div><p class="bar-label meta">0 / 5 complete · 0%</p><div class="meter" role="progressbar" aria-labelledby="bio-1-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%;"></span></div><div class="checklist"><label class="topic"><input type="checkbox" data-topic="binary-fission"><span>Binary fission<small>Bacterial cell division, mean division time, population calculations and standard form.</small></span></label><label class="topic"><input type="checkbox" data-topic="culturing"><span>Culturing microorganisms<small>Bacterial growth, aseptic technique and zones of inhibition.</small></span></label><label class="topic"><input type="checkbox" data-topic="micro-practical"><span><span class="practical">RP 2 · </span>Bacterial growth<small>The effect of antiseptics or antibiotics on bacterial growth.</small></span></label><label class="topic"><input type="checkbox" data-topic="antibodies"><span>Monoclonal antibodies<small>How they are produced, their uses and limitations.</small></span></label><label class="topic"><input type="checkbox" data-topic="plant-disease"><span>Plant disease and defences<small>Disease signs, identification, mineral deficiencies and physical, chemical and mechanical defences.</small></span></label></div><p class="empty" hidden="">All topics complete.</p></section><section id="bio-2" class="paper" aria-labelledby="bio-2-title" style="--accent: #8ee0a5;"><div class="paper-head"><h3 id="bio-2-title">Biology Paper 2</h3><span class="badge" hidden="">Medal earned ✓</span></div><p class="bar-label meta">0 / 15 complete · 0%</p><div class="meter" role="progressbar" aria-labelledby="bio-2-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%;"></span></div><div class="checklist"><label class="topic"><input type="checkbox" data-topic="brain"><span>The brain<small>Regions and functions, how the brain is investigated, and difficulties with treatment.</small></span></label><label class="topic"><input type="checkbox" data-topic="eye"><span>The eye<small>Structure, focusing, pupil reflex, short- and long-sightedness and correction.</small></span></label><label class="topic"><input type="checkbox" data-topic="temperature"><span>Temperature regulation<small>Thermoregulatory centre, sweating, shivering, vasodilation and vasoconstriction.</small></span></label><label class="topic"><input type="checkbox" data-topic="kidneys"><span>Water and nitrogen balance<small>Urea formation, kidney function, ADH and negative feedback, dialysis and transplants.</small></span></label><label class="topic"><input type="checkbox" data-topic="plant-hormones"><span>Plant hormones<small>Auxin, responses to light and gravity, gibberellins, ethene and commercial uses.</small></span></label><label class="topic"><input type="checkbox" data-topic="tropism-practical"><span><span class="practical">RP 8 · </span>Seedling growth<small>The effect of light or gravity on seedlings.</small></span></label><label class="topic"><input type="checkbox" data-topic="reproduction"><span>Sexual and asexual reproduction<small>Advantages and disadvantages, and why some organisms use both.</small></span></label><label class="topic"><input type="checkbox" data-topic="dna"><span>DNA structure in more detail<small>Nucleotides, base pairing, protein synthesis, coding and non-coding DNA.</small></span></label><label class="topic"><input type="checkbox" data-topic="cloning"><span>Cloning<small>Tissue culture, cuttings, embryo transplants and adult cell cloning.</small></span></label><label class="topic"><input type="checkbox" data-topic="evolution"><span>History of evolution and genetics<small>Darwin, Wallace, Lamarck, speciation and Mendel.</small></span></label><label class="topic"><input type="checkbox" data-topic="decay"><span>Decomposition<small>Factors affecting decay, compost and biogas.</small></span></label><label class="topic"><input type="checkbox" data-topic="decay-practical"><span><span class="practical">RP 10 · </span>Decay of milk<small>How temperature affects the rate of decay.</small></span></label><label class="topic"><input type="checkbox" data-topic="environment"><span>Effects of environmental change<small>How temperature, water availability and atmospheric gases affect where organisms live.</small></span></label><label class="topic"><input type="checkbox" data-topic="biomass"><span>Trophic levels and biomass<small>Pyramids of biomass, transfer efficiency and biomass losses.</small></span></label><label class="topic"><input type="checkbox" data-topic="food"><span>Food production<small>Food security, intensive farming, sustainable fisheries and biotechnology.</small></span></label></div><p class="empty" hidden="">All topics complete.</p></section><section id="chem-1" class="paper" aria-labelledby="chem-1-title" style="--accent: #f6bd83;"><div class="paper-head"><h3 id="chem-1-title">Chemistry Paper 1</h3><span class="badge" hidden="">Medal earned ✓</span></div><p class="bar-label meta">0 / 9 complete · 0%</p><div class="meter" role="progressbar" aria-labelledby="chem-1-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%;"></span></div><div class="checklist"><label class="topic"><input type="checkbox" data-topic="transition-metals"><span>Transition metals<small>Comparison with Group 1, variable ion charges, coloured compounds and catalysis.</small></span></label><label class="topic"><input type="checkbox" data-topic="nanoparticles"><span>Nanoparticles<small>Size, surface-area-to-volume ratio, uses and possible risks.</small></span></label><label class="topic"><input type="checkbox" data-topic="yield"><span>Percentage yield<small>Actual and theoretical yields and percentage yield calculations.</small></span></label><label class="topic"><input type="checkbox" data-topic="atom-economy"><span>Atom economy<small>Calculations and choosing between reaction pathways.</small></span></label><label class="topic"><input type="checkbox" data-topic="concentration"><span>Concentration in mol/dm³<small>Using amount of substance, volume and concentration.</small></span></label><label class="topic"><input type="checkbox" data-topic="gas-volume"><span>Gas-volume calculations<small>Using the molar volume of a gas.</small></span></label><label class="topic"><input type="checkbox" data-topic="titration"><span>Acid–alkali titrations<small>Finding reacting volumes and calculating unknown concentrations.</small></span></label><label class="topic"><input type="checkbox" data-topic="titration-practical"><span><span class="practical">RP 2 · </span>Strong acid–strong alkali titration<small>Measure reacting volumes accurately.</small></span></label><label class="topic"><input type="checkbox" data-topic="cells"><span>Chemical cells, batteries and fuel cells<small>Voltage, rechargeable cells, hydrogen fuel-cell equations and comparisons with batteries.</small></span></label></div><p class="empty" hidden="">All topics complete.</p></section><section id="chem-2" class="paper" aria-labelledby="chem-2-title" style="--accent: #f6bd83;"><div class="paper-head"><h3 id="chem-2-title">Chemistry Paper 2</h3><span class="badge" hidden="">Medal earned ✓</span></div><p class="bar-label meta">0 / 10 complete · 0%</p><div class="meter" role="progressbar" aria-labelledby="chem-2-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%;"></span></div><div class="checklist"><label class="topic"><input type="checkbox" data-topic="alkenes"><span>Alkenes in more detail<small>Structures, combustion and reactions with hydrogen, water and halogens.</small></span></label><label class="topic"><input type="checkbox" data-topic="alcohols-acids"><span>Alcohols and carboxylic acids<small>Structures, properties, reactions, fermentation, weak acidity and ester formation.</small></span></label><label class="topic"><input type="checkbox" data-topic="polymers"><span>Polymers<small>Addition and condensation polymerisation, amino acids, proteins, DNA and other natural polymers.</small></span></label><label class="topic"><input type="checkbox" data-topic="ion-tests"><span>Identifying ions<small>Flame tests, metal hydroxide precipitates and tests for carbonates, halides and sulfates.</small></span></label><label class="topic"><input type="checkbox" data-topic="spectroscopy"><span>Flame emission spectroscopy<small>Instrumental identification of metal ions.</small></span></label><label class="topic"><input type="checkbox" data-topic="ions-practical"><span><span class="practical">RP 7 · </span>Identify ions in unknown compounds<small>Interpret the results of qualitative tests.</small></span></label><label class="topic"><input type="checkbox" data-topic="corrosion"><span>Corrosion and its prevention<small>Rusting, protective coatings and sacrificial protection.</small></span></label><label class="topic"><input type="checkbox" data-topic="materials"><span>Materials<small>Useful alloys, ceramics, polymers and composites.</small></span></label><label class="topic"><input type="checkbox" data-topic="haber"><span>The Haber process<small>Making ammonia and choosing operating conditions.</small></span></label><label class="topic"><input type="checkbox" data-topic="fertilisers"><span>NPK fertilisers<small>Production and uses, including lab and industrial preparation.</small></span></label></div><p class="empty" hidden="">All topics complete.</p></section><section id="phys-1" class="paper" aria-labelledby="phys-1-title" style="--accent: #a9c9ff;"><div class="paper-head"><h3 id="phys-1-title">Physics Paper 1</h3><span class="badge" hidden="">Medal earned ✓</span></div><p class="bar-label meta">0 / 5 complete · 0%</p><div class="meter" role="progressbar" aria-labelledby="phys-1-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%;"></span></div><div class="checklist"><label class="topic"><input type="checkbox" data-topic="insulation-practical"><span><span class="practical">RP 2 · </span>Thermal insulation<small>Compare insulators and factors affecting insulation.</small></span></label><label class="topic"><input type="checkbox" data-topic="static"><span>Static electricity and electric fields<small>Charging by friction, attraction and repulsion, sparks and field diagrams.</small></span></label><label class="topic"><input type="checkbox" data-topic="gas-pressure"><span>Gas pressure and volume<small>Work done on a gas and the pressure–volume relationship at constant temperature.</small></span></label><label class="topic"><input type="checkbox" data-topic="radioactivity"><span>Extra radioactivity content<small>Background radiation and dose, isotope choice based on half-life, and medical uses and hazards.</small></span></label><label class="topic"><input type="checkbox" data-topic="nuclear"><span>Nuclear fission and fusion<small>Chain reactions in fission and energy release in fusion.</small></span></label></div><p class="empty" hidden="">All topics complete.</p></section><section id="phys-2" class="paper" aria-labelledby="phys-2-title" style="--accent: #a9c9ff;"><div class="paper-head"><h3 id="phys-2-title">Physics Paper 2</h3><span class="badge" hidden="">Medal earned ✓</span></div><p class="bar-label meta">0 / 18 complete · 0%</p><div class="meter" role="progressbar" aria-labelledby="phys-2-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width: 0%;"></span></div><div class="checklist"><label class="topic"><input type="checkbox" data-topic="moments"><span>Moments, levers and gears<small>Turning effects and balanced moments.</small></span></label><label class="topic"><input type="checkbox" data-topic="fluids"><span>Fluid pressure<small>Pressure on surfaces and at depth, upthrust, floating, sinking and atmospheric pressure.</small></span></label><label class="topic"><input type="checkbox" data-topic="motion"><span>Extra motion and braking skills<small>Terminal-velocity graphs and interpreting emergency stopping distances at different speeds.</small></span></label><label class="topic"><input type="checkbox" data-topic="momentum"><span>Extra momentum calculations<small>Collisions, force as rate of change of momentum, airbags, seat belts and crumple zones.</small></span></label><label class="topic"><input type="checkbox" data-topic="reflection"><span>Reflection and refraction in more detail<small>Reflection ray diagrams and what happens to waves at boundaries.</small></span></label><label class="topic"><input type="checkbox" data-topic="light-practical"><span><span class="practical">RP 9 · </span>Reflection and refraction of light<small>Compare different surfaces and substances.</small></span></label><label class="topic"><input type="checkbox" data-topic="hearing"><span>Sound and hearing<small>Sound crossing between media, vibrations in the ear and hearing range.</small></span></label><label class="topic"><input type="checkbox" data-topic="detection"><span>Waves for detection<small>Ultrasound, echo sounding and seismic P- and S-waves.</small></span></label><label class="topic"><input type="checkbox" data-topic="lenses"><span>Lenses<small>Converging and diverging lenses, ray diagrams, magnification, real and virtual images.</small></span></label><label class="topic"><input type="checkbox" data-topic="colour"><span>Visible light<small>Colour and filters.</small></span></label><label class="topic"><input type="checkbox" data-topic="blackbody"><span>Black-body radiation<small>Emission, absorption, temperature and Earth’s temperature balance.</small></span></label><label class="topic"><input type="checkbox" data-topic="electromagnetic-devices"><span>Electromagnetic devices<small>Interpreting device diagrams, loudspeakers and headphones.</small></span></label><label class="topic"><input type="checkbox" data-topic="induction"><span>Electromagnetic induction<small>The generator effect, generators and microphones.</small></span></label><label class="topic"><input type="checkbox" data-topic="transformer"><span>Transformers and power transmission<small>Transformer calculations and power losses.</small></span></label><label class="topic"><input type="checkbox" data-topic="solar-system"><span>The Solar System<small>The Sun, planets, dwarf planets and moons.</small></span></label><label class="topic"><input type="checkbox" data-topic="stars"><span>Star life cycles and element formation<small>How stars form, evolve and produce elements.</small></span></label><label class="topic"><input type="checkbox" data-topic="orbits"><span>Orbital motion and satellites<small>Natural and artificial satellites and what makes an orbit stable.</small></span></label><label class="topic"><input type="checkbox" data-topic="redshift"><span>Red-shift and the Big Bang<small>The expanding universe and evidence for the Big Bang.</small></span></label></div><p class="empty" hidden="">All topics complete.</p></section></div>
+  <footer><p id="save-status" class="meta">Progress saves in this browser. Earn 10 XP per tick and level up every 100 XP.</p></footer>
+</main>
+<div id="toast" class="toast" role="status" hidden=""></div>
+<script>
+const papers = [
+  { id: 'bio-1', title: 'Biology Paper 1', colour: '#8ee0a5', topics: [
+    ['binary-fission', 'Binary fission', 'Bacterial cell division, mean division time, population calculations and standard form.'],
+    ['culturing', 'Culturing microorganisms', 'Bacterial growth, aseptic technique and zones of inhibition.'],
+    ['micro-practical', 'Bacterial growth', 'The effect of antiseptics or antibiotics on bacterial growth.', 2],
+    ['antibodies', 'Monoclonal antibodies', 'How they are produced, their uses and limitations.'],
+    ['plant-disease', 'Plant disease and defences', 'Disease signs, identification, mineral deficiencies and physical, chemical and mechanical defences.']
+  ]},
+  { id: 'bio-2', title: 'Biology Paper 2', colour: '#8ee0a5', topics: [
+    ['brain', 'The brain', 'Regions and functions, how the brain is investigated, and difficulties with treatment.'],
+    ['eye', 'The eye', 'Structure, focusing, pupil reflex, short- and long-sightedness and correction.'],
+    ['temperature', 'Temperature regulation', 'Thermoregulatory centre, sweating, shivering, vasodilation and vasoconstriction.'],
+    ['kidneys', 'Water and nitrogen balance', 'Urea formation, kidney function, ADH and negative feedback, dialysis and transplants.'],
+    ['plant-hormones', 'Plant hormones', 'Auxin, responses to light and gravity, gibberellins, ethene and commercial uses.'],
+    ['tropism-practical', 'Seedling growth', 'The effect of light or gravity on seedlings.', 8],
+    ['reproduction', 'Sexual and asexual reproduction', 'Advantages and disadvantages, and why some organisms use both.'],
+    ['dna', 'DNA structure in more detail', 'Nucleotides, base pairing, protein synthesis, coding and non-coding DNA.'],
+    ['cloning', 'Cloning', 'Tissue culture, cuttings, embryo transplants and adult cell cloning.'],
+    ['evolution', 'History of evolution and genetics', 'Darwin, Wallace, Lamarck, speciation and Mendel.'],
+    ['decay', 'Decomposition', 'Factors affecting decay, compost and biogas.'],
+    ['decay-practical', 'Decay of milk', 'How temperature affects the rate of decay.', 10],
+    ['environment', 'Effects of environmental change', 'How temperature, water availability and atmospheric gases affect where organisms live.'],
+    ['biomass', 'Trophic levels and biomass', 'Pyramids of biomass, transfer efficiency and biomass losses.'],
+    ['food', 'Food production', 'Food security, intensive farming, sustainable fisheries and biotechnology.']
+  ]},
+  { id: 'chem-1', title: 'Chemistry Paper 1', colour: '#f6bd83', topics: [
+    ['transition-metals', 'Transition metals', 'Comparison with Group 1, variable ion charges, coloured compounds and catalysis.'],
+    ['nanoparticles', 'Nanoparticles', 'Size, surface-area-to-volume ratio, uses and possible risks.'],
+    ['yield', 'Percentage yield', 'Actual and theoretical yields and percentage yield calculations.'],
+    ['atom-economy', 'Atom economy', 'Calculations and choosing between reaction pathways.'],
+    ['concentration', 'Concentration in mol/dm³', 'Using amount of substance, volume and concentration.'],
+    ['gas-volume', 'Gas-volume calculations', 'Using the molar volume of a gas.'],
+    ['titration', 'Acid–alkali titrations', 'Finding reacting volumes and calculating unknown concentrations.'],
+    ['titration-practical', 'Strong acid–strong alkali titration', 'Measure reacting volumes accurately.', 2],
+    ['cells', 'Chemical cells, batteries and fuel cells', 'Voltage, rechargeable cells, hydrogen fuel-cell equations and comparisons with batteries.']
+  ]},
+  { id: 'chem-2', title: 'Chemistry Paper 2', colour: '#f6bd83', topics: [
+    ['alkenes', 'Alkenes in more detail', 'Structures, combustion and reactions with hydrogen, water and halogens.'],
+    ['alcohols-acids', 'Alcohols and carboxylic acids', 'Structures, properties, reactions, fermentation, weak acidity and ester formation.'],
+    ['polymers', 'Polymers', 'Addition and condensation polymerisation, amino acids, proteins, DNA and other natural polymers.'],
+    ['ion-tests', 'Identifying ions', 'Flame tests, metal hydroxide precipitates and tests for carbonates, halides and sulfates.'],
+    ['spectroscopy', 'Flame emission spectroscopy', 'Instrumental identification of metal ions.'],
+    ['ions-practical', 'Identify ions in unknown compounds', 'Interpret the results of qualitative tests.', 7],
+    ['corrosion', 'Corrosion and its prevention', 'Rusting, protective coatings and sacrificial protection.'],
+    ['materials', 'Materials', 'Useful alloys, ceramics, polymers and composites.'],
+    ['haber', 'The Haber process', 'Making ammonia and choosing operating conditions.'],
+    ['fertilisers', 'NPK fertilisers', 'Production and uses, including lab and industrial preparation.']
+  ]},
+  { id: 'phys-1', title: 'Physics Paper 1', colour: '#a9c9ff', topics: [
+    ['insulation-practical', 'Thermal insulation', 'Compare insulators and factors affecting insulation.', 2],
+    ['static', 'Static electricity and electric fields', 'Charging by friction, attraction and repulsion, sparks and field diagrams.'],
+    ['gas-pressure', 'Gas pressure and volume', 'Work done on a gas and the pressure–volume relationship at constant temperature.'],
+    ['radioactivity', 'Extra radioactivity content', 'Background radiation and dose, isotope choice based on half-life, and medical uses and hazards.'],
+    ['nuclear', 'Nuclear fission and fusion', 'Chain reactions in fission and energy release in fusion.']
+  ]},
+  { id: 'phys-2', title: 'Physics Paper 2', colour: '#a9c9ff', topics: [
+    ['moments', 'Moments, levers and gears', 'Turning effects and balanced moments.'],
+    ['fluids', 'Fluid pressure', 'Pressure on surfaces and at depth, upthrust, floating, sinking and atmospheric pressure.'],
+    ['motion', 'Extra motion and braking skills', 'Terminal-velocity graphs and interpreting emergency stopping distances at different speeds.'],
+    ['momentum', 'Extra momentum calculations', 'Collisions, force as rate of change of momentum, airbags, seat belts and crumple zones.'],
+    ['reflection', 'Reflection and refraction in more detail', 'Reflection ray diagrams and what happens to waves at boundaries.'],
+    ['light-practical', 'Reflection and refraction of light', 'Compare different surfaces and substances.', 9],
+    ['hearing', 'Sound and hearing', 'Sound crossing between media, vibrations in the ear and hearing range.'],
+    ['detection', 'Waves for detection', 'Ultrasound, echo sounding and seismic P- and S-waves.'],
+    ['lenses', 'Lenses', 'Converging and diverging lenses, ray diagrams, magnification, real and virtual images.'],
+    ['colour', 'Visible light', 'Colour and filters.'],
+    ['blackbody', 'Black-body radiation', 'Emission, absorption, temperature and Earth’s temperature balance.'],
+    ['electromagnetic-devices', 'Electromagnetic devices', 'Interpreting device diagrams, loudspeakers and headphones.'],
+    ['induction', 'Electromagnetic induction', 'The generator effect, generators and microphones.'],
+    ['transformer', 'Transformers and power transmission', 'Transformer calculations and power losses.'],
+    ['solar-system', 'The Solar System', 'The Sun, planets, dwarf planets and moons.'],
+    ['stars', 'Star life cycles and element formation', 'How stars form, evolve and produce elements.'],
+    ['orbits', 'Orbital motion and satellites', 'Natural and artificial satellites and what makes an orbit stable.'],
+    ['redshift', 'Red-shift and the Big Bang', 'The expanding universe and evidence for the Big Bang.']
+  ]}
+];
+
+const storageKey = 'aqa-triple-higher-checklist-v1';
+const validIds = new Set(papers.flatMap(paper => paper.topics.map(topic => topic[0])));
+const total = validIds.size;
+const saveStatus = document.querySelector('#save-status');
+const saveError = 'Browser storage is unavailable. Progress will last until you close or reload this page.';
+let completed = new Set();
+try {
+  const previous = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  if (Array.isArray(previous)) completed = new Set(previous.filter(id => validIds.has(id)));
+} catch {
+  saveStatus.textContent = saveError;
+}
+
+const nav = document.querySelector('#paper-nav');
+const container = document.querySelector('#papers');
+const filter = document.querySelector('#filter');
+const toast = document.querySelector('#toast');
+let unfinishedOnly = false;
+let toastTimer;
+
+function percentage(count, max) {
+  return count === max ? 100 : Math.floor(count / max * 100);
+}
+
+function setMeter(meter, value) {
+  meter.setAttribute('aria-valuenow', value);
+  meter.firstElementChild.style.width = value + '%';
+}
+
+const views = papers.map(paper => {
+  const jump = document.createElement('a');
+  jump.className = 'jump';
+  jump.href = '#' + paper.id;
+  jump.style.setProperty('--accent', paper.colour);
+  jump.innerHTML = '<b>' + paper.title + '</b><div class="meter" aria-hidden="true"><span></span></div><p class="meta"></p>';
+  nav.append(jump);
+
+  const section = document.createElement('section');
+  section.id = paper.id;
+  section.className = 'paper';
+  section.style.setProperty('--accent', paper.colour);
+  section.setAttribute('aria-labelledby', paper.id + '-title');
+  section.innerHTML = '<div class="paper-head"><h3 id="' + paper.id + '-title">' + paper.title + '</h3><span class="badge" hidden>Medal earned ✓</span></div>' +
+    '<p class="bar-label meta"></p><div class="meter" role="progressbar" aria-labelledby="' + paper.id + '-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>' +
+    '<div class="checklist"></div><p class="empty" hidden>All topics complete.</p>';
+  container.append(section);
+
+  const rows = paper.topics.map(([id, title, detail, practical]) => {
+    const row = document.createElement('label');
+    row.className = 'topic';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = completed.has(id);
+    checkbox.dataset.topic = id;
+    const copy = document.createElement('span');
+    if (practical) {
+      const tag = document.createElement('span');
+      tag.className = 'practical';
+      tag.textContent = 'RP ' + practical + ' · ';
+      copy.append(tag);
+    }
+    const description = document.createElement('small');
+    description.textContent = detail;
+    copy.append(title, description);
+    row.append(checkbox, copy);
+    section.querySelector('.checklist').append(row);
+    return {id, row};
+  });
+  return {paper, jump, section, rows};
+});
+
+function levelFor(count) {
+  return 1 + Math.floor(count / 10);
+}
+
+function refresh() {
+  const count = completed.size;
+  const overall = percentage(count, total);
+  document.querySelector('#overall-percent').textContent = overall + '%';
+  document.querySelector('#overall-count').textContent = count + ' of ' + total + ' topics complete';
+  document.querySelector('#xp').textContent = count * 10;
+  document.querySelector('#level').textContent = levelFor(count);
+  setMeter(document.querySelector('#overall-meter'), overall);
+  let medals = 0;
+  for (const {paper, jump, section, rows} of views) {
+    const done = rows.filter(({id}) => completed.has(id)).length;
+    const paperTotal = paper.topics.length;
+    const percent = percentage(done, paperTotal);
+    const finished = done === paperTotal;
+    const summary = done + ' / ' + paperTotal + ' complete · ' + percent + '%';
+    jump.lastElementChild.textContent = summary;
+    jump.querySelector('.meter span').style.width = percent + '%';
+    section.querySelector('.bar-label').textContent = summary;
+    setMeter(section.querySelector('.meter'), percent);
+    section.querySelector('.badge').hidden = !finished;
+    section.querySelector('.empty').hidden = !unfinishedOnly || !finished;
+    if (finished) medals++;
+    for (const {id, row} of rows) row.hidden = unfinishedOnly && completed.has(id);
+  }
+  document.querySelector('#medals').textContent = medals + ' / ' + papers.length;
+}
+
+function announce(message) {
+  clearTimeout(toastTimer);
+  toast.hidden = false;
+  toast.textContent = message;
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 3400);
+}
+
+container.addEventListener('change', event => {
+  const id = event.target.dataset.topic;
+  if (!validIds.has(id)) return;
+  const previousLevel = levelFor(completed.size);
+  if (event.target.checked) completed.add(id);
+  else completed.delete(id);
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...completed]));
+  } catch {
+    saveStatus.textContent = saveError;
+  }
+  const view = views.find(({rows}) => rows.some(row => row.id === id));
+  refresh();
+  if (!event.target.checked) {
+    announce('Tick removed · ' + completed.size * 10 + ' XP total');
+    return;
+  }
+  if (unfinishedOnly) {
+    const next = view.rows.find(({row}) => !row.hidden);
+    if (next) next.row.querySelector('input').focus();
+    else view.jump.focus();
+  }
+  if (completed.size === total) announce('All six papers complete! · ' + total * 10 + ' XP');
+  else if (view.rows.every(row => completed.has(row.id))) announce('Medal earned · ' + view.paper.title + ' · +10 XP');
+  else if (levelFor(completed.size) > previousLevel) announce('Level ' + levelFor(completed.size) + ' reached! · +10 XP');
+  else announce('+10 XP');
+});
+
+filter.addEventListener('click', () => {
+  unfinishedOnly = !unfinishedOnly;
+  filter.setAttribute('aria-pressed', unfinishedOnly);
+  refresh();
+});
+
+refresh();
+</script>
+
+
+</body></html>
