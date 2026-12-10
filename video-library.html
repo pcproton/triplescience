@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -89,7 +89,7 @@ footer { margin-top: 2rem; padding: 1rem 0 1.5rem; border-top: 1px solid var(--l
 #theme { margin-left: auto; min-height: 44px; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: 5px; background: var(--white); cursor: pointer; }
 :root[data-theme=dark] {
   color-scheme: dark;
-  --paper: #151d19;
+  --paper: #000;
   --white: #202b25;
   --ink: #e6efe7;
   --muted: #b6c8ba;
@@ -242,7 +242,7 @@ render();
     root.dataset.theme = dark ? "dark" : "light";
     button.setAttribute("aria-pressed", String(dark));
   }
-  apply(saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches));
+  apply(saved !== "light");
   button.addEventListener("click", () => {
     apply(root.dataset.theme !== "dark");
     try { localStorage.setItem(key, root.dataset.theme); } catch {}
