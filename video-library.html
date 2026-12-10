@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find AQA GCSE Triple Science revision videos by topic, subject and paper.">
+<title>Triple Science Video Library</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f6f7f3;
+  --white: #fff;
+  --ink: #1d3029;
+  --muted: #506159;
+  --line: #d4ddd4;
+  --accent: #235a43;
+  font: 100%/1.55 "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #297654; outline-offset: 3px; }
+.wrap { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+.masthead { border-bottom: 1px solid var(--line); }
+.masthead .wrap { display: flex; align-items: center; gap: .65rem; min-height: 3.75rem; font-size: .875rem; font-weight: 650; }
+.masthead strong { padding: .1rem .45rem; background: var(--accent); color: white; letter-spacing: .045em; }
+.intro { padding: clamp(1.5rem, 4vw, 3rem) 0 1.6rem; }
+h1 { font: 500 clamp(2.05rem, 4.5vw, 3.5rem)/1.09 Georgia, serif; letter-spacing: -.045em; margin: 0; }
+.layout { display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: start; }
+.controls { border-top: 3px solid var(--accent); padding-block: .9rem; }
+.search-label, .filter-label { display: block; font-weight: 650; font-size: .9rem; margin: 0 0 .45rem; }
+.search { position: relative; }
+.search svg { position: absolute; top: .9rem; left: .7rem; width: 1rem; height: 1rem; color: var(--muted); pointer-events: none; }
+input, select { width: 100%; min-height: 2.8rem; background: var(--white); border: 1px solid #809387; border-radius: 4px; }
+input { padding: .45rem .65rem .45rem 2.1rem; }
+select { padding: .45rem 2rem .45rem .65rem; appearance: none; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%231d3029' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right .65rem center; }
+.subject-filter, .paper-filter { margin-top: 1.1rem; }
+.filters { display: grid; gap: .2rem; }
+.filters button, .reset { min-height: 44px; cursor: pointer; border: 1px solid transparent; border-radius: 4px; background: transparent; padding: .4rem .65rem; text-align: left; }
+.filters button:hover, .reset:hover { background: #e9eee8; }
+.filters button[aria-pressed="true"] { background: #deebe1; border-color: #9bb6a2; color: #194631; font-weight: 650; }
+.list-head { min-height: 3rem; display: flex; justify-content: space-between; gap: .75rem; align-items: center; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--line); padding: .55rem .8rem; }
+.list-head h2, .count { margin: 0; font-size: .875rem; }
+.count { color: var(--muted); text-align: right; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .9rem; padding: .75rem .85rem; border-bottom: 1px solid var(--line); background: var(--white); }
+.card h3 { margin: 0 0 .2rem; font-size: 1rem; line-height: 1.35; font-weight: 650; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; gap: .15rem .5rem; color: var(--muted); font-size: .85rem; }
+.subject { color: #235a43; font-weight: 650; }
+.card[data-subject=C] .subject { color: #795122; }
+.card[data-subject=P] .subject { color: #305675; }
+.watch { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding-inline: .2rem; font-size: .9rem; font-weight: 650; white-space: nowrap; }
+.watch:hover { color: #163c2c; text-decoration-thickness: 2px; }
+.empty { border-bottom: 1px solid var(--line); padding: 1.25rem .85rem; background: var(--white); }
+.empty h2, .empty p { margin: 0 0 .5rem; }
+.reset { border-color: #809387; }
+footer { margin-top: 2rem; padding: 1rem 0 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 2rem); }
+  .layout { display: block; }
+  .filters { display: flex; flex-wrap: wrap; }
+  .paper-filter { margin-top: .75rem; margin-bottom: .5rem; }
+  select { width: auto; max-width: 100%; }
+}
+@media (max-width: 360px) {
+  .card { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .watch { justify-self: start; }
+}
+#results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .65rem;
+  padding-top: .65rem;
+}
+.card {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 5px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+  gap: .25rem;
+}
+.card[data-subject=C] { border-left-color: #795122; }
+.card[data-subject=P] { border-left-color: #305675; }
+.watch { justify-self: start; }
+.empty { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: 5px; }
+#theme { margin-left: auto; min-height: 44px; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: 5px; background: var(--white); cursor: pointer; }
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #151d19;
+  --white: #202b25;
+  --ink: #e6efe7;
+  --muted: #b6c8ba;
+  --line: #46574c;
+  --accent: #9bdfb8;
+}
+[data-theme=dark] .masthead strong { color: var(--paper); }
+[data-theme=dark] .subject { color: var(--accent); }
+[data-theme=dark] .card[data-subject=C] .subject { color: #efc28b; }
+[data-theme=dark] .card[data-subject=P] .subject { color: #abd4f4; }
+[data-theme=dark] .filters button:hover, [data-theme=dark] .reset:hover, [data-theme=dark] #theme:hover { background: #314439; }
+[data-theme=dark] .filters button[aria-pressed=true] { background: #344d3d; color: #d7f5df; }
+[data-theme=dark] .watch:hover { color: #d7f5df; }
+[data-theme=dark] select { background-image: none; appearance: auto; padding-right: .65rem; }
+[data-theme=dark] :focus-visible { outline-color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap"><strong>AQA</strong><span>GCSE Separate Sciences</span><button id="theme" type="button" aria-pressed="false">Dark mode</button></div></header>
+<main class="wrap">
+<div class="intro"><h1>Triple Science Video Library</h1></div>
+<div class="layout">
+<section class="controls" aria-label="Video search and filters">
+<label class="search-label" for="query">Search topics</label>
+<div class="search">
+<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+<input type="search" id="query" placeholder="e.g. titration or kidneys" autocomplete="off">
+</div>
+<div class="subject-filter">
+<p class="filter-label" id="subjects-label">Subject</p>
+<div class="filters" role="group" aria-labelledby="subjects-label">
+<button type="button" data-filter="" aria-pressed="true">All subjects</button>
+<button type="button" data-filter="B" aria-pressed="false">Biology</button>
+<button type="button" data-filter="C" aria-pressed="false">Chemistry</button>
+<button type="button" data-filter="P" aria-pressed="false">Physics</button>
+</div></div>
+<div class="paper-filter">
+<label class="filter-label" for="paper">Exam paper</label>
+<select id="paper"><option value="">Both papers</option><option value="1">Paper 1</option><option value="2">Paper 2</option></select>
+</div>
+</section>
+<section aria-labelledby="videos-label">
+<div class="list-head"><h2 id="videos-label">Revision videos</h2><p class="count" id="count" role="status"></p></div>
+<div id="results"></div>
+<noscript>Enable JavaScript to search and display the video library.</noscript>
+</section>
+</div>
+</main>
+<footer><div class="wrap">Some videos also cover material from Combined Science. <a href="index.html">All Triple Science resources</a></div></footer>
+<template id="card">
+<article class="card">
+<div><h3></h3><div class="meta"><span class="subject"></span><span class="paper"></span><span class="source"></span></div></div>
+<a class="watch" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Watch video</a>
+</article>
+</template>
+<script>
+const library = "B1|Bacterial growth and binary fission|kKiz8Wzcfc8\nB1|Culturing microorganisms practical · antibiotics and antiseptics|*r7_nj3AZX6w\nB1|Monoclonal antibodies · production and uses|XrUW54Ea598\nB1|Plant disease and defences|oVg6ycY3eXQ\nB1|Plant mineral deficiencies · nitrates and magnesium|*02Mx7s8gIig\nB2|The brain|jvIr7b0roYI\nB2|Eye structure and iris reflex|9SGAicn9rXY\nB2|Eye accommodation and focusing|-BqvOucCTYg\nB2|Body temperature · thermoregulation|IGsQi0JZUTw\nB2|How kidneys work|gWnIFIdDeto\nB2|Kidney structure|sRZ7VOeIr6g\nB2|Water balance and ADH|*kmRh_yRbAR4\nB2|Kidney failure · dialysis and transplants|zg1GZ0kj878\nB2|Plant hormones · tropisms and auxins|rKHIfsHX1aA\nB2|Uses of plant hormones · auxin, gibberellin and ethene|0GTVp0iaes8\nB2|Plant growth responses · tropisms practical|*FdK3okaQuyg\nB2|Sexual and asexual reproduction · advantages and disadvantages|*4n7Cd7SLEQE\nB2|DNA structure and protein synthesis|*AAAnnSSTVHM\nB2|Cloning plants · tissue culture|*QekStThHD2M\nB2|Cloning animals|*hNq-y2Kg5CE\nB2|Darwin and natural selection · evolution|*2waYa0ZwoXg\nB2|Speciation · Wallace and new species|*sqBZRQirPM4\nB2|Mendel and the history of genetics|SOgVM904cPc\nB2|Decomposition · compost and biogas|*6utMftGxuaI\nB2|Milk decay practical|*hjgFNb4TVsk\nB2|Environmental change and species distribution|*fZxw0QiaSN4\nB2|Trophic levels · pyramids of biomass and transfer|Tn0_L-8amjM\nB2|Food security|*_ACn3e4qnaM\nB2|Modern farming methods|*nrbJl3R4YJU\nB2|Sustainable fisheries|*u59Eg1uNr5g\nB2|Biotechnology in food production|*6C6lPfQbtek\nC1|Transition metals and their properties|*A5RpVT1WA8E\nC1|Nanoparticles · properties, uses and risks|NtRgKuNiQ-Y\nC1|Percentage yield|DIird9oZVII\nC1|Atom economy|eZCtGJwns0Q\nC1|Moles, concentration and volume · mol/dm³|MEQ1YGxfAQ4\nC1|Gas volume calculations|Xx9xrkbDLog\nC1|Acid–alkali titration required practical|*saRBT5oZfh8\nC1|Titration calculations|*x8DLLCNMKAs\nC1|Chemical cells and batteries|*riikUBLFBJs\nC1|Hydrogen fuel cells|NAYCRPyd4xU\nC2|Alkene reactions · bromine water test|83Is-rouV-U\nC2|Alcohols|vVwLa1fRsVY\nC2|Carboxylic acids|ED9EU3FfzyU\nC2|Esters|cYgRd4rXY6I\nC2|Addition polymers and polymerisation|1ZUg6ZC3ltA\nC2|Condensation polymers and polymerisation|U-eCXeFwTgY\nC2|Natural polymers · amino acids and DNA|7o27fhO_nm0\nC2|Flame tests for metal ions|*Bd0A44Iv2OI\nC2|Metal hydroxide precipitates|*dBvpd9RhX8E\nC2|Anion tests · carbonates, halides and sulfates|mWTgHjdea4Y\nC2|Flame emission spectroscopy|1BCc_RrrSSw\nC2|Identifying ions required practical|*4iZRs4XlJOE\nC2|Corrosion and rusting|*Gl1ctcnUnJ0\nC2|Metals and alloys|*o56nWrsp-hI\nC2|Ceramics, polymers and composites|*h10S05yeQ1E\nC2|Thermosoftening and thermosetting polymers|*Qvz3s7nEkf8\nC2|Haber process|1_HoWz5Kxfk\nC2|NPK fertilisers|*rKzt9BvvEeQ\nP1|Thermal insulation required practical|*lLH45loyPUA\nP1|Static electricity|d7_dMHwqpgM\nP1|Electric fields|_lP3Nd_JLLU\nP1|Gas pressure and volume · Boyle’s law|NxD7L4B7fRE\nP1|Particle motion in gases · temperature|*hKO3DpgiISk\nP1|Work done on a gas · compression|*m19-8Vtewkw\nP1|Background radiation|*Z7394DMkfQs\nP1|Radioactive decay and half-life|wvgT52mwM3Y\nP1|Using radiation in medicine|gDrR_dVmqZk\nP1|Nuclear fission|JQEZaJX7NVQ\nP1|Nuclear fusion|Elv4bsa7TIA\nP2|Moments · seesaws and gears|pqbPcLTz-tE\nP2|Levers and gears|*uwzhXL0vp1w\nP2|Liquid pressure and upthrust|OIpvOIb3GAg\nP2|Atmospheric pressure|s8C2RktZtbM\nP2|Terminal velocity and air resistance|k3AYX5INJ_4\nP2|Stopping distance · thinking and braking distance|q0yjYZdTS3I\nP2|Conservation of momentum · collisions|mjeOuh0G-gw\nP2|Changes in momentum · force and safety features|KjFA2Zvdn6I\nP2|Wave reflection and ray diagrams|WDBtOeXUdWQ\nP2|Reflection and refraction practical|*2fN_jvf4fw8\nP2|Sound waves and hearing|s9wZkP64rAc\nP2|Ultrasound and sonar|0_hd08yYoXY\nP2|Seismic waves · P-waves and S-waves|6G7glidXTcQ\nP2|Convex and concave lenses|0O3NdG0uWM4\nP2|Lens ray diagrams|9mF21_QDpxY\nP2|Magnification and magnifying glasses|*rHgUcbap328\nP2|Visible light, colour and filters|LWQE68YRyGg\nP2|Black-body radiation and temperature|*SvVQAg_oA2A\nP2|Electromagnetic devices|*V1cTPQxN4K0\nP2|Loudspeakers and microphones|*fKOyrusiXz0\nP2|Generator effect and electromagnetic induction|pkzY7QfTowM\nP2|Alternators and dynamos|*k1IivkRjd1U\nP2|How transformers work|7RtBUEZbKmI\nP2|Transformer calculations|IxqUjM8cOcU\nP2|Solar System · space physics|*mndRVjMovQk\nP2|Life cycle of stars · space physics|V69KZun35K8\nP2|Orbits and satellites · space physics|hH8FLOhxKks\nP2|Red-shift · space physics|bWEtm-7cYzM\nP2|Big Bang · space physics|*ze6O6dmHuFI";
+const names = { B: "Biology", C: "Chemistry", P: "Physics" };
+const normalize = (value) => value.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
+const aliases = {
+  "gWnIFIdDeto": "kidneys kidney filtration excretion urea",
+  "kmRh_yRbAR4": "kidney kidneys antidiuretic hormone water balance",
+  "saRBT5oZfh8": "titrations neutralisation required practical",
+  "x8DLLCNMKAs": "titrations acid alkali concentrations",
+  "bWEtm-7cYzM": "redshift red shift expansion doppler"
+};
+const videos = library.split("\n").map((row) => {
+  const [code, title, markedId] = row.split("|");
+  const alternative = markedId.startsWith("*");
+  const id = markedId.replace(/^\*/, "");
+  const subject = code[0];
+  const paper = code[1];
+  const source = alternative ? "Alternative channel" : "Cognito";
+  const searchable = normalize([title, names[subject], "paper " + paper, source, aliases[id] || ""].join(" "));
+  return { subject, paper, title, id, source, searchable };
+});
+
+const query = document.querySelector("#query");
+const paper = document.querySelector("#paper");
+const buttons = [...document.querySelectorAll("[data-filter]")];
+const results = document.querySelector("#results");
+const count = document.querySelector("#count");
+const template = document.querySelector("#card");
+let subject = "";
+
+function matchingVideos(search, selectedSubject, selectedPaper) {
+  const words = normalize(search).split(" ").filter(Boolean);
+  return videos.filter((video) => (
+    (!selectedSubject || video.subject === selectedSubject) &&
+    (!selectedPaper || video.paper === selectedPaper) &&
+    words.every((word) => video.searchable.includes(word) ||
+      (word.length > 3 && word.endsWith("s") && video.searchable.includes(word.slice(0, -1))))
+  ));
+}
+
+function render() {
+  const matching = matchingVideos(query.value, subject, paper.value);
+  count.textContent = matching.length + (matching.length === 1 ? " video" : " videos");
+  const cards = document.createDocumentFragment();
+  for (const video of matching) {
+    const card = template.content.cloneNode(true);
+    card.querySelector("article").dataset.subject = video.subject;
+    card.querySelector(".subject").textContent = names[video.subject];
+    card.querySelector(".paper").textContent = "Paper " + video.paper;
+    card.querySelector(".source").textContent = "· " + video.source;
+    card.querySelector("h3").textContent = video.title;
+    const link = card.querySelector("a");
+    link.href = "https://www.youtube.com/watch?v=" + video.id;
+    link.setAttribute("aria-label", "Watch " + video.title + " on YouTube (new tab)");
+    cards.append(card);
+  }
+  if (!matching.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.innerHTML = '<h2>No matching videos</h2><p>Try a shorter search or clear your filters.</p><button class="reset" type="button">Clear search and filters</button>';
+    empty.querySelector("button").addEventListener("click", () => {
+      query.value = "";
+      paper.value = "";
+      selectSubject("");
+      query.focus();
+    });
+    cards.append(empty);
+  }
+  results.replaceChildren(cards);
+}
+
+function selectSubject(value) {
+  subject = value;
+  for (const button of buttons) {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === subject));
+  }
+  render();
+}
+
+for (const button of buttons) {
+  button.addEventListener("click", () => selectSubject(button.dataset.filter));
+}
+query.addEventListener("input", render);
+paper.addEventListener("change", render);
+render();
+</script>
+<script>
+(() => {
+  const button = document.getElementById("theme");
+  const root = document.documentElement;
+  const key = "triple-science-theme";
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  function apply(dark) {
+    root.dataset.theme = dark ? "dark" : "light";
+    button.setAttribute("aria-pressed", String(dark));
+  }
+  apply(saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches));
+  button.addEventListener("click", () => {
+    apply(root.dataset.theme !== "dark");
+    try { localStorage.setItem(key, root.dataset.theme); } catch {}
+  });
+})();
+</script>
+</body></html>
+
+
+
+
