@@ -611,15 +611,21 @@ h1 {
   transform: translateX(3px);
 }
 
-/* Bottom Finder Banner */
+/* Bottom Companion Band */
 .finder-band {
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
+.companion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
 .finder-card {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1.25rem;
   padding: 1.4rem 1.6rem;
@@ -628,13 +634,18 @@ h1 {
   border: 1px solid var(--line);
 }
 
+.finder-card.tracker-card {
+  background: linear-gradient(160deg, rgba(24, 62, 44, 0.36) 0%, var(--surface) 100%);
+  border-color: rgba(155, 223, 184, 0.22);
+}
+
 .finder-card h2 {
   font: 500 1.35rem/1.25 Georgia, "Times New Roman", serif;
   color: #ffffff;
 }
 
 .finder-card p {
-  margin-top: 0.25rem;
+  margin-top: 0.35rem;
   color: var(--sub);
   font-size: 0.94rem;
 }
@@ -678,7 +689,8 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  .grid {
+  .grid,
+  .companion-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -725,6 +737,7 @@ footer {
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="video-library.html">Video library</a>
+      <a href="triple-science-tracker.html">Revision tracker</a>
       <a href="#subjects">Subjects</a>
       <a href="https://www.physicsandmathstutor.com/past-papers">Past papers</a>
     </nav>
@@ -743,7 +756,10 @@ footer {
             Open video library
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg>
           </a>
-          <a class="btn-secondary" href="#subjects">Explore subjects</a>
+          <a class="btn-secondary" href="triple-science-tracker.html">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 7.8 14.2 16 6"/></svg>
+            Revision tracker
+          </a>
         </div>
         <div class="stats" aria-label="Resource overview">
           <div>
@@ -751,12 +767,12 @@ footer {
             <span class="stat-label">Revision videos</span>
           </div>
           <div>
-            <span class="stat-value">3</span>
-            <span class="stat-label">Separate sciences</span>
+            <span class="stat-value">62</span>
+            <span class="stat-label">Tracker topics</span>
           </div>
           <div>
             <span class="stat-value">Paper 1 &amp; 2</span>
-            <span class="stat-label">Filtered by exam</span>
+            <span class="stat-label">All 6 exams</span>
           </div>
         </div>
       </div>
@@ -895,16 +911,31 @@ footer {
     </div>
   </section>
 
-  <section class="wrap finder-band" aria-labelledby="finder-heading">
-    <div class="finder-card">
-      <div>
-        <h2 id="finder-heading">Looking for a specific exam series?</h2>
-        <p>Search all past question papers, mark schemes and examiner reports on AQA.</p>
+  <section class="wrap finder-band" aria-labelledby="tracker-heading">
+    <div class="companion-grid">
+      <div class="finder-card tracker-card">
+        <div>
+          <span class="section-kicker">Higher Tier Checklist</span>
+          <h2 id="tracker-heading">Triple Science Revision Tracker</h2>
+          <p>Tick off the 62 extra topics across all six papers, earn XP and unlock paper medals.</p>
+        </div>
+        <a class="btn-secondary" href="triple-science-tracker.html">
+          Open revision tracker
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10"/><path d="m10 5 5 5-5 5"/></svg>
+        </a>
       </div>
-      <a class="btn-secondary" href="https://www.aqa.org.uk/past-papers-and-mark-schemes-finder">
-        AQA past paper finder
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10"/><path d="m10 5 5 5-5 5"/></svg>
-      </a>
+
+      <div class="finder-card">
+        <div>
+          <span class="section-kicker">Exam Archive</span>
+          <h2 id="finder-heading">Looking for a specific exam series?</h2>
+          <p>Search all past question papers, mark schemes and examiner reports on AQA.</p>
+        </div>
+        <a class="btn-secondary" href="https://www.aqa.org.uk/past-papers-and-mark-schemes-finder">
+          AQA past paper finder
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10"/><path d="m10 5 5 5-5 5"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 </main>
@@ -914,6 +945,7 @@ footer {
     <span>AQA GCSE Separate Sciences · Biology 8461 · Chemistry 8462 · Physics 8463</span>
     <div class="footer-links">
       <a href="video-library.html">Video library</a>
+      <a href="triple-science-tracker.html">Revision tracker</a>
       <a href="https://www.aqa.org.uk/past-papers-and-mark-schemes-finder">AQA past paper finder</a>
     </div>
   </div>
