@@ -8,6 +8,12 @@
 <style>
 :root{color-scheme:dark;--bg:#10151d;--panel:#181f2a;--line:#303b4b;--text:#f4f6fa;--muted:#aeb9ca;--lime:#d4fa81}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#223537 0,transparent 34rem),var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}main{width:min(1080px,100% - 36px);margin:auto;padding:56px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.5rem,7vw,4.9rem);line-height:.99;letter-spacing:-.075em;max-width:750px;margin:10px 0 17px}h2{font-size:1.55rem;letter-spacing:-.03em}h3{font-size:1.1rem}.eyebrow,.meta{font-size:.8rem;color:var(--muted)}.eyebrow{font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--lime)}.muted{color:var(--muted)}.hero,.paper,.jump{border:1px solid var(--line);background:var(--panel);border-radius:18px}.hero{margin:28px 0 26px;padding:24px}.hero-head,.paper-head,.section-head,.bar-label{display:flex;justify-content:space-between;align-items:center;gap:12px}.hero-head strong{font-size:clamp(2.1rem,6vw,3.8rem);line-height:1;color:var(--lime);font-variant-numeric:tabular-nums}.bar-label{margin-top:7px}.meter{height:9px;background:#303a49;border-radius:99px;overflow:hidden;margin-top:9px}.meter span{display:block;height:100%;width:0;background:var(--accent,var(--lime));border-radius:inherit;transition:width .25s ease}.stats{display:flex;flex-wrap:wrap;gap:12px 24px;border-top:1px solid var(--line);margin-top:19px;padding-top:16px}.stats strong{color:var(--lime);margin-right:4px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 30px}.jump{padding:12px 14px;color:inherit;text-decoration:none;border-radius:12px;display:block}.jump:hover{border-color:var(--accent)}.jump b{color:var(--accent)}.papers{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.paper{padding:18px;scroll-margin-top:16px}.paper-head h3{color:var(--accent)}.paper .meter{margin-bottom:12px}.checklist{display:grid;gap:5px}.topic{display:flex;gap:11px;align-items:flex-start;padding:8px;border:1px solid transparent;border-radius:9px;cursor:pointer}.topic:hover{background:#222d3b}.topic:has(input:checked){background:#202d2c;border-color:#3c514b}.topic input{accent-color:var(--accent);width:18px;height:18px;margin:3px 0 0;flex:none;cursor:pointer}.topic span{min-width:0}.topic small{display:block;color:var(--muted);margin-top:2px}.practical{font-weight:750;color:var(--accent);font-size:.76rem;margin-right:5px}.badge{font-size:.78rem;font-weight:750;color:var(--accent)}button{font:inherit;color:inherit;background:#202a37;border:1px solid var(--line);padding:8px 12px;border-radius:9px;cursor:pointer}button[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}footer{margin-top:26px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 30px);padding:10px 18px;background:var(--lime);color:#17210e;border-radius:999px;font-weight:750;box-shadow:0 4px 26px #0008}.empty{padding:9px 8px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:660px){main{padding:32px 0}.papers{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.hero{padding:17px}.section-head{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.account-panel { max-width: 65rem; margin: 1rem auto; padding: .8rem 1rem; border: 1px solid currentColor; border-radius: .75rem; overflow-wrap: anywhere; }
+.account-panel p { margin: .4rem 0 0; }
+.account-panel button { font: inherit; padding: .4rem .7rem; border-radius: .5rem; cursor: pointer; }
+.account-panel [hidden] { display: none; }
+.watch-progress { display: flex; align-items: center; gap: .4rem; margin-top: .5rem; }
 </style>
 </head>
 <body>
@@ -17,6 +23,13 @@
     <h1>Triple Science<br>Revision Tracker</h1>
     <p class="muted">Tick off the extra topics across all six papers as you revise.</p>
   </header>
+<section class="account-panel" aria-label="Revision account">
+  <button id="account-action" type="button" disabled>Sign in with Google</button>
+  <button id="import-topics" type="button" hidden>Import this browser’s checklist</button>
+  <p id="account-status" role="status">Checking sign-in…</p>
+  
+  <noscript>Enable JavaScript to sign in and sync progress.</noscript>
+</section>
   <section class="hero" aria-labelledby="overall-title">
     <div class="hero-head"><h2 id="overall-title">Overall progress</h2><strong id="overall-percent">0%</strong></div>
     <div id="overall-meter" class="meter" role="progressbar" aria-labelledby="overall-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
@@ -31,7 +44,7 @@
   <nav id="paper-nav" class="grid" aria-label="Jump to a paper"></nav>
   <div class="section-head"><h2>Revision checklist</h2><button id="filter" type="button" aria-pressed="false">Show unfinished only</button></div>
   <div id="papers" class="papers" style="margin-top:12px"></div>
-  <footer><p id="save-status" class="meta">Progress saves in this browser. Earn 10 XP per tick and level up every 100 XP.</p></footer>
+  <footer><p id="save-status" class="meta">Earn 10 XP per tick and level up every 100 XP.</p></footer>
 </main>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
@@ -125,6 +138,27 @@ try {
   saveStatus.textContent = saveError;
 }
 
+let guestCompleted = new Set(completed);
+let cloud;
+let account;
+const importButton = document.querySelector('#import-topics');
+
+function applyAccount(nextAccount) {
+  account = nextAccount;
+  completed = account
+    ? new Set(account.completed('topics').filter(id => validIds.has(id)))
+    : new Set(guestCompleted);
+  importButton.hidden = !(account?.ready && [...guestCompleted].some(id => !account.hasRecorded('topics', id)));
+  refresh();
+}
+
+importButton.addEventListener('click', async () => {
+  importButton.disabled = true;
+  const saved = await cloud.importProgress('topics', [...guestCompleted]);
+  importButton.disabled = false;
+  if (saved && account) announce('Browser checklist import finished');
+});
+
 const nav = document.querySelector('#paper-nav');
 const container = document.querySelector('#papers');
 const filter = document.querySelector('#filter');
@@ -209,7 +243,12 @@ function refresh() {
     section.querySelector('.badge').hidden = !finished;
     section.querySelector('.empty').hidden = !unfinishedOnly || !finished;
     if (finished) medals++;
-    for (const {id, row} of rows) row.hidden = unfinishedOnly && completed.has(id);
+    for (const {id, row} of rows) {
+      const input = row.querySelector('input');
+      input.checked = completed.has(id);
+      input.disabled = Boolean(account && !account.ready);
+      row.hidden = unfinishedOnly && input.checked;
+    }
   }
   document.querySelector('#medals').textContent = medals + ' / ' + papers.length;
 }
@@ -227,10 +266,16 @@ container.addEventListener('change', event => {
   const previousLevel = levelFor(completed.size);
   if (event.target.checked) completed.add(id);
   else completed.delete(id);
-  try {
-    localStorage.setItem(storageKey, JSON.stringify([...completed]));
-  } catch {
-    saveStatus.textContent = saveError;
+  if (account) {
+    const checked = event.target.checked;
+    void cloud.saveProgress('topics', id, checked);
+  } else {
+    guestCompleted = new Set(completed);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...guestCompleted]));
+    } catch {
+      saveStatus.textContent = saveError;
+    }
   }
   const view = views.find(({rows}) => rows.some(row => row.id === id));
   refresh();
@@ -256,6 +301,12 @@ filter.addEventListener('click', () => {
 });
 
 refresh();
+import('./cloud.js').then(module => {
+  cloud = module;
+  cloud.watchProgress(applyAccount);
+}).catch(() => {
+  document.querySelector('#account-status').textContent = 'Cloud sync unavailable. Reload to retry.';
+});
 </script>
 </body>
 </html>
