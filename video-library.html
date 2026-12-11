@@ -105,11 +105,25 @@ footer { margin-top: 2rem; padding: 1rem 0 1.5rem; border-top: 1px solid var(--l
 [data-theme=dark] .watch:hover { color: #d7f5df; }
 [data-theme=dark] select { background-image: none; appearance: auto; padding-right: .65rem; }
 [data-theme=dark] :focus-visible { outline-color: var(--accent); }
+
+.account-panel { max-width: 65rem; margin: 1rem auto; padding: .8rem 1rem; border: 1px solid currentColor; border-radius: .75rem; overflow-wrap: anywhere; }
+.account-panel p { margin: .4rem 0 0; }
+.account-panel button { font: inherit; padding: .4rem .7rem; border-radius: .5rem; cursor: pointer; }
+.account-panel [hidden] { display: none; }
+.watch-progress { display: flex; align-items: center; gap: .4rem; margin-top: .5rem; }
 </style>
 </head>
 <body>
 <header class="masthead"><div class="wrap"><strong>AQA</strong><span>GCSE Separate Sciences</span><button id="theme" type="button" aria-pressed="false">Dark mode</button></div></header>
 <main class="wrap">
+<section class="account-panel" aria-label="Revision account">
+  <button id="account-action" type="button" disabled>Sign in with Google</button>
+  
+  <button id="import-videos" type="button" hidden>Import this browser’s watched videos</button>
+  <p id="account-status" role="status">Checking sign-in…</p>
+  
+  <noscript>Enable JavaScript to sign in and sync progress.</noscript>
+</section>
 <div class="intro"><h1>Triple Science Video Library</h1></div>
 <div class="layout">
 <section class="controls" aria-label="Video search and filters">
@@ -142,7 +156,8 @@ footer { margin-top: 2rem; padding: 1rem 0 1.5rem; border-top: 1px solid var(--l
 <template id="card">
 <article class="card">
 <div><h3></h3><div class="meta"><span class="subject"></span><span class="paper"></span><span class="source"></span></div></div>
-<a class="watch" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Watch video</a>
+<div><a class="watch" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Watch video</a>
+<label class="watch-progress"><input type="checkbox"> Watched</label></div>
 </article>
 </template>
 <script>
@@ -174,6 +189,49 @@ const results = document.querySelector("#results");
 const count = document.querySelector("#count");
 const template = document.querySelector("#card");
 let subject = "";
+let cloud;
+let account;
+const videoKey = 'triple-science-watched-v1';
+const videoIds = new Set(videos.map(video => video.id));
+let guestWatched = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(videoKey) || '[]');
+  if (Array.isArray(saved)) guestWatched = new Set(saved.filter(id => videoIds.has(id)));
+} catch {}
+let watched = guestWatched;
+const importVideos = document.querySelector('#import-videos');
+importVideos.addEventListener('click', async () => {
+  importVideos.disabled = true;
+  await cloud.importProgress('videos', [...guestWatched]);
+  importVideos.disabled = false;
+});
+
+function applyAccount(nextAccount) {
+  account = nextAccount;
+  importVideos.hidden = !(account?.ready && [...guestWatched].some(id => !account.hasRecorded('videos', id)));
+  watched = account ? new Set(account.completed('videos')) : guestWatched;
+  for (const checkbox of results.querySelectorAll('[data-video-id]')) {
+    checkbox.checked = watched.has(checkbox.dataset.videoId);
+    checkbox.disabled = Boolean(account && !account.ready);
+  }
+}
+
+results.addEventListener('change', event => {
+  const id = event.target.dataset.videoId;
+  if (!videoIds.has(id)) return;
+  const checked = event.target.checked;
+  if (account) {
+    void cloud.saveProgress('videos', id, checked);
+    return;
+  }
+  if (checked) guestWatched.add(id);
+  else guestWatched.delete(id);
+  try {
+    localStorage.setItem(videoKey, JSON.stringify([...guestWatched]));
+  } catch {
+    document.querySelector('#account-status').textContent = 'Browser storage is unavailable. Changes will be lost on reload.';
+  }
+});
 
 function matchingVideos(search, selectedSubject, selectedPaper) {
   const words = normalize(search).split(" ").filter(Boolean);
@@ -199,6 +257,11 @@ function render() {
     const link = card.querySelector("a");
     link.href = "https://www.youtube.com/watch?v=" + video.id;
     link.setAttribute("aria-label", "Watch " + video.title + " on YouTube (new tab)");
+    const checkbox = card.querySelector('input');
+    checkbox.dataset.videoId = video.id;
+    checkbox.setAttribute('aria-label', 'Mark watched: ' + video.title);
+    checkbox.checked = watched.has(video.id);
+    checkbox.disabled = Boolean(account && !account.ready);
     cards.append(card);
   }
   if (!matching.length) {
@@ -230,6 +293,12 @@ for (const button of buttons) {
 query.addEventListener("input", render);
 paper.addEventListener("change", render);
 render();
+import('./cloud.js').then(module => {
+  cloud = module;
+  cloud.watchProgress(applyAccount);
+}).catch(() => {
+  document.querySelector('#account-status').textContent = 'Cloud sync unavailable. Reload to retry.';
+});
 </script>
 <script>
 (() => {
