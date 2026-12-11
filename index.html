@@ -726,6 +726,12 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+.account-panel { max-width: 65rem; margin: 1rem auto; padding: .8rem 1rem; border: 1px solid currentColor; border-radius: .75rem; overflow-wrap: anywhere; }
+.account-panel p { margin: .4rem 0 0; }
+.account-panel button { font: inherit; padding: .4rem .7rem; border-radius: .5rem; cursor: pointer; }
+.account-panel [hidden] { display: none; }
+.watch-progress { display: flex; align-items: center; gap: .4rem; margin-top: .5rem; }
 </style>
 </head>
 <body>
@@ -745,6 +751,13 @@ footer {
 </header>
 
 <main>
+<section class="account-panel" aria-label="Revision account">
+  <button id="account-action" type="button" disabled>Sign in with Google</button>
+  
+  <p id="account-status" role="status">Checking sign-in…</p>
+  <p id="account-summary" hidden></p>
+  <noscript>Enable JavaScript to sign in and sync progress.</noscript>
+</section>
   <section class="hero" aria-labelledby="title">
     <div class="wrap hero-grid">
       <div>
@@ -950,5 +963,10 @@ footer {
     </div>
   </div>
 </footer>
+<script>
+import('./cloud.js').catch(() => {
+  document.querySelector('#account-status').textContent = 'Cloud sync unavailable. Reload to retry.';
+});
+</script>
 </body>
 </html>
