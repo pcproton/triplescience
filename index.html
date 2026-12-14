@@ -751,13 +751,6 @@ footer {
 </header>
 
 <main>
-<section class="account-panel" aria-label="Revision account">
-  <button id="account-action" type="button" disabled>Sign in with Google</button>
-  
-  <p id="account-status" role="status">Checking sign-in…</p>
-  <p id="account-summary" hidden></p>
-  <noscript>Enable JavaScript to sign in and sync progress.</noscript>
-</section>
   <section class="hero" aria-labelledby="title">
     <div class="wrap hero-grid">
       <div>
@@ -963,10 +956,5 @@ footer {
     </div>
   </div>
 </footer>
-<script>
-import('./cloud.js').catch(() => {
-  document.querySelector('#account-status').textContent = 'Cloud sync unavailable. Reload to retry.';
-});
-</script>
 </body>
 </html>
