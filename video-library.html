@@ -117,12 +117,10 @@ footer { margin-top: 2rem; padding: 1rem 0 1.5rem; border-top: 1px solid var(--l
 <header class="masthead"><div class="wrap"><strong>AQA</strong><span>GCSE Separate Sciences</span><button id="theme" type="button" aria-pressed="false">Dark mode</button></div></header>
 <main class="wrap">
 <section class="account-panel" aria-label="Revision account">
-  <button id="account-action" type="button" disabled>Sign in with Google</button>
   
   <button id="import-videos" type="button" hidden>Import this browser’s watched videos</button>
-  <p id="account-status" role="status">Checking sign-in…</p>
+  <p id="account-status" role="status">Progress stays in this browser.</p>
   
-  <noscript>Enable JavaScript to sign in and sync progress.</noscript>
 </section>
 <div class="intro"><h1>Triple Science Video Library</h1></div>
 <div class="layout">
@@ -293,12 +291,6 @@ for (const button of buttons) {
 query.addEventListener("input", render);
 paper.addEventListener("change", render);
 render();
-import('./cloud.js').then(module => {
-  cloud = module;
-  cloud.watchProgress(applyAccount);
-}).catch(() => {
-  document.querySelector('#account-status').textContent = 'Cloud sync unavailable. Reload to retry.';
-});
 </script>
 <script>
 (() => {
