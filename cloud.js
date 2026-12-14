@@ -3,7 +3,6 @@ import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signO
 import { getFirestore, doc, onSnapshot, setDoc, runTransaction } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const app = initializeApp({
-  apiKey: "AIzaSyBNRP8l3vtlhm7sat3O6aZAYQ0tSVhdgws",
   authDomain: "triplescience-1994e.firebaseapp.com",
   projectId: "triplescience-1994e",
   storageBucket: "triplescience-1994e.firebasestorage.app",
