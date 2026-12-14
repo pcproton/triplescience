@@ -111,18 +111,168 @@ footer { margin-top: 2rem; padding: 1rem 0 1.5rem; border-top: 1px solid var(--l
 .account-panel button { font: inherit; padding: .4rem .7rem; border-radius: .5rem; cursor: pointer; }
 .account-panel [hidden] { display: none; }
 .watch-progress { display: flex; align-items: center; gap: .4rem; margin-top: .5rem; }
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.84);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar .wrap {
+  min-height: 4.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.exam {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #27694a, #173d2b);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: #ecfdf5;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  color: var(--sub);
+  font-size: 0.92rem;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.nav a:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+
+:root {
+  --surface: #fff;
+  --surface-raised: #f2f7f2;
+  --sub: #43564b;
+  --line-strong: #a4b5a8;
+  --lime: #235a43;
+  --biol: #235a43;
+  --chem: #795122;
+  --phys: #305675;
+}
+:root[data-theme="dark"] {
+  --surface: #0b0e0c;
+  --surface-raised: #111714;
+  --white: #111714;
+  --ink: #f0f5f1;
+  --sub: #a8b7ad;
+  --muted: #a8b7ad;
+  --line: rgba(255, 255, 255, .1);
+  --line-strong: rgba(255, 255, 255, .24);
+  --lime: #dcf29b;
+  --biol: #4ade80;
+  --chem: #f5b952;
+  --phys: #60b8f7;
+  --accent: var(--lime);
+}
+.wrap { width: min(70rem, calc(100% - 2.5rem)); }
+.topbar { background: var(--surface); backdrop-filter: none; }
+[data-theme="dark"] .topbar { background: rgba(0, 0, 0, .92); }
+.brand { color: var(--ink); text-decoration: none; }
+.nav { flex-wrap: wrap; }
+.nav a { text-decoration: none; }
+#theme { margin-left: 0; border-color: var(--line-strong); border-radius: 8px; }
+.library-hero {
+  padding: clamp(2rem, 5vw, 3.5rem) 0;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(38rem 15rem at 18% 0%, rgba(40,120,82,.12), transparent 80%);
+}
+.library-hero h1 { font-size: clamp(2.45rem, 5.5vw, 4.5rem); line-height: 1; }
+.library-hero h1 span { color: var(--lime); }
+.library-hero p { margin: .85rem 0 0; color: var(--sub); }
+.library-content { padding-block: 1.5rem 0; }
+.controls { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+input[type="search"], select { border-color: var(--line-strong); border-radius: 8px; }
+.list-head { border-top: 0; padding-inline: 0; }
+.list-head h2 { font: 500 1.55rem/1.2 Georgia, serif; }
+#results { gap: .85rem; padding-top: .85rem; }
+.card {
+  --subject: var(--biol);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--subject);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+  padding: .95rem;
+}
+.card[data-subject="C"] { --subject: var(--chem); border-left-color: var(--line); }
+.card[data-subject="P"] { --subject: var(--phys); border-left-color: var(--line); }
+.card .subject, [data-theme="dark"] .card .subject { color: var(--subject); }
+.card h3 { margin-bottom: .4rem; }
+.card:hover { border-inline-color: var(--line-strong); border-bottom-color: var(--line-strong); }
+.card > div:last-child { border-top: 1px solid var(--line); margin-top: .55rem; padding-top: .15rem; }
+.watch-progress { width: fit-content; min-height: 32px; margin-top: 0; color: var(--sub); cursor: pointer; }
+.watch-progress input { width: 1rem; min-height: 1rem; height: 1rem; margin: 0; accent-color: var(--lime); }
+.account-panel { margin: 0 0 1rem; border: 0; padding: 0; color: var(--sub); font-size: .9rem; }
+.account-panel p { margin: 0; }
+@media (max-width: 40rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .topbar .wrap { flex-wrap: wrap; gap: .25rem .7rem; padding-block: .35rem; }
+  .nav a { padding-inline: .35rem; }
+}
+@media (prefers-reduced-motion: reduce) { .nav a { transition: none; } }
 </style>
 </head>
 <body>
-<header class="masthead"><div class="wrap"><strong>AQA</strong><span>GCSE Separate Sciences</span><button id="theme" type="button" aria-pressed="false">Dark mode</button></div></header>
-<main class="wrap">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="exam">AQA</span><span>GCSE Separate Sciences</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="triple-science-tracker.html">Revision tracker</a>
+      <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="library-hero" aria-labelledby="library-title">
+  <div class="wrap">
+    <h1 id="library-title">Triple Science <span>Video Library</span></h1>
+    <p>Find a topic or narrow the list by subject and exam paper.</p>
+  </div>
+</section>
+<div class="wrap library-content">
 <section class="account-panel" aria-label="Revision account">
   
   <button id="import-videos" type="button" hidden>Import this browser’s watched videos</button>
   <p id="account-status" role="status">Progress stays in this browser.</p>
   
 </section>
-<div class="intro"><h1>Triple Science Video Library</h1></div>
 <div class="layout">
 <section class="controls" aria-label="Video search and filters">
 <label class="search-label" for="query">Search topics</label>
@@ -148,6 +298,7 @@ footer { margin-top: 2rem; padding: 1rem 0 1.5rem; border-top: 1px solid var(--l
 <div id="results"></div>
 <noscript>Enable JavaScript to search and display the video library.</noscript>
 </section>
+</div>
 </div>
 </main>
 <footer><div class="wrap">Some videos also cover material from Combined Science. <a href="index.html">All Triple Science resources</a></div></footer>
