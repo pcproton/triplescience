@@ -24,11 +24,9 @@
     <p class="muted">Tick off the extra topics across all six papers as you revise.</p>
   </header>
 <section class="account-panel" aria-label="Revision account">
-  <button id="account-action" type="button" disabled>Sign in with Google</button>
   <button id="import-topics" type="button" hidden>Import this browser’s checklist</button>
-  <p id="account-status" role="status">Checking sign-in…</p>
+  <p id="account-status" role="status">Progress stays in this browser.</p>
   
-  <noscript>Enable JavaScript to sign in and sync progress.</noscript>
 </section>
   <section class="hero" aria-labelledby="overall-title">
     <div class="hero-head"><h2 id="overall-title">Overall progress</h2><strong id="overall-percent">0%</strong></div>
@@ -301,12 +299,6 @@ filter.addEventListener('click', () => {
 });
 
 refresh();
-import('./cloud.js').then(module => {
-  cloud = module;
-  cloud.watchProgress(applyAccount);
-}).catch(() => {
-  document.querySelector('#account-status').textContent = 'Cloud sync unavailable. Reload to retry.';
-});
 </script>
 </body>
 </html>
